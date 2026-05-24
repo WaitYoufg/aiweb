@@ -176,13 +176,13 @@ function FloatingOrb({ delay, size, x, y, color }: { delay: number; size: number
   );
 }
 
-export default function Hero() {
+interface HeroProps {
+  onBookDemo: () => void;
+}
+
+export default function Hero({ onBookDemo }: HeroProps) {
   const scrollToProduct = () => {
     const el = document.querySelector("#product");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-  const scrollToContact = () => {
-    const el = document.querySelector("#contact");
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -300,7 +300,7 @@ export default function Hero() {
                   <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
                 </motion.button>
                 <motion.button
-                  onClick={scrollToContact}
+                  onClick={onBookDemo}
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.97 }}
                   className="flex items-center justify-center px-7 py-4 rounded-full font-medium cursor-pointer btn-outline text-white/80"

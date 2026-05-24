@@ -12,7 +12,11 @@ const navLinks = [
   { label: "联系我们", href: "#contact" },
 ];
 
-export default function Header() {
+interface HeaderProps {
+  onBookDemo: () => void;
+}
+
+export default function Header({ onBookDemo }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -104,7 +108,7 @@ export default function Header() {
               <motion.button
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => handleNavClick("#contact")}
+                onClick={onBookDemo}
                 className="relative px-5 py-2.5 text-sm font-medium rounded-full cursor-pointer overflow-hidden group"
                 style={{
                   background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
@@ -158,7 +162,7 @@ export default function Header() {
                 </button>
               ))}
               <button
-                onClick={() => handleNavClick("#contact")}
+                onClick={() => { setMobileOpen(false); onBookDemo(); }}
                 className="mt-2 btn-primary rounded-full px-5 py-3 text-sm font-medium text-white cursor-pointer"
               >
                 预约演示
